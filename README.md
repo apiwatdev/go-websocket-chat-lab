@@ -1,22 +1,18 @@
-# WebSocket Chat Lab
+# Go WebSocket Chat Lab
 
-A small learning project for understanding how WebSockets connect a React frontend to a Go server. This repository currently contains only the project brief; the application is not implemented yet.
+> Work in progress. This repo is a roadmap, not a runnable app yet.
+
+I'm building a small chat app with Go and React to see what happens between clicking **Send** in one tab and watching the message appear in another. The point is to learn the WebSocket connection itself, so I'm using the browser's native API rather than a chat framework.
+
+## What I'm trying
+
+- [ ] **Connect:** Open a WebSocket and inspect the HTTP upgrade in DevTools.
+- [ ] **Echo:** Send a message to Go and display the reply in the same tab.
+- [ ] **Broadcast:** Open two tabs and check that each gets exactly one copy, including the sender.
+- [ ] **Disconnect:** Close one tab and check that the other still works.
 
 ## Planned stack
 
-- Frontend: React and Vite, using the browser's native WebSocket API
-- Backend: Go with `net/http` and `github.com/coder/websocket`
-- UI design: UI UX Pro Max can help draft the interface with mock data; the WebSocket integration is implemented by hand as part of the exercise.
+Go with `net/http` and `coder/websocket` on the server, React and Vite in the browser. I plan to try the UI UX Pro Max AI skill for the mock interface, then wire up WebSockets by hand.
 
-## Milestones
-
-1. **Connect:** Serve a `/ws` endpoint and inspect the HTTP upgrade in browser DevTools.
-2. **Echo:** Send text from one tab and display the server's reply.
-3. **Broadcast:** Send each message to all connected tabs, including the sender. Render messages only when they arrive from the server so the sender sees each message once.
-4. **Disconnect:** Close one tab and verify the other can still send and receive messages.
-
-**Done when:** Two local browser tabs can exchange messages without refreshing. Each message appears exactly once per connected tab.
-
-## Scope
-
-One room, local development only. No login, database, message history, or deployment in the first version.
+First version: one room, localhost only. No logins, database, or message history.
